@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ハンドメイド作家向け minne(10.659%)・Creema(10.67%)・メルカリShops(10%)・BASE(6.6%+40円)の送料込手数料比較、材料費・梱包費・制作時間からの実質時給計算＆目標時給からの適正価格逆算シミュレーター（無料オフライン版）。">
+<link rel="canonical" href="https://bataboru-web.github.io/handmade-profit-lite-2026/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ハンドメイド作家 送料込手数料・実質時給＆適正価格逆算シミュレーター（無料版｜2026年最新）">
+<meta property="og:description" content="minne 10.659%・Creema 10.67%の「送料にも手数料がかかる罠」を完全計算。材料原価・制作時間から実質時給と目標時給の適正売価をブラウザで即逆算。">
+<meta property="og:url" content="https://bataboru-web.github.io/handmade-profit-lite-2026/">
+<meta property="og:image" content="https://bataboru-web.github.io/handmade-profit-lite-2026/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>ハンドメイド作家 送料込手数料・実質時給＆適正価格逆算シミュレーター（無料版｜2026年最新）</title>
+<style>
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --surface-sub: #F1F3F6;
+    --ink: #17212B; --ink-2: #43505E; --ink-3: #687584;
+    --border: #DCE1E7; --border-strong: #C2CAD4;
+    --teal: #0F6A5B; --teal-soft: #E7F3F0; --teal-border: #B5DBD3;
+    --amber: #B45309; --amber-soft: #FEF4E6; --amber-border: #F2CE9E;
+    --danger: #B42318;
+    --radius: 10px;
+    --font: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', system-ui, -apple-system, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; overflow-x: hidden; }
+  .num { font-variant-numeric: tabular-nums; }
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .header-inner { max-width: 1040px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand > div:last-child { min-width: 0; flex: 1; }
+  .mark { width: 38px; height: 38px; border-radius: 9px; background: var(--teal); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand h1 { margin: 0; font-size: 16.5px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+  .badge { display: inline-flex; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .badge-slate { background: var(--surface-sub); color: var(--ink-2); border: 1px solid var(--border); }
+  .main { max-width: 1040px; margin: 0 auto; padding: 18px 20px 44px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 6px; font-size: 15px; }
+  .desc { margin: 0 0 14px; font-size: 12.5px; color: var(--ink-2); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13.5px; font-family: var(--font); }
+  .table-wrap { overflow-x: auto; margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--surface-sub); color: var(--ink-2); white-space: nowrap; }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  .upgrade { background: #FAFBFB; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+  .cta { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 7px; font-size: 13px; margin-top: 8px; }
+  .cross-nav { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+  .cross-nav h2 { margin: 0 0 8px; font-size: 14px; }
+  .cross-nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cross-link { display: block; padding: 10px 12px; border: 1px solid var(--border); border-radius: 7px; text-decoration: none; color: var(--ink); background: var(--surface-sub); font-size: 12px; }
+  .cross-link:hover, .cross-link.current { border-color: var(--teal); background: var(--teal-soft); }
+  .cross-link strong { display: block; font-size: 12.5px; color: var(--teal); margin-bottom: 2px; }
+  .cross-nav-sub { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-3); }
+  .cross-nav-sub a { color: var(--teal); font-weight: 600; text-decoration: none; }
+  .footer { max-width: 1040px; margin: 0 auto; padding: 14px 20px 28px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+  @media (max-width: 768px) { .grid-3, .cross-nav-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="mark">無料</div>
+      <div>
+        <h1>ハンドメイド作家 送料込手数料・実質時給＆適正価格逆算シミュレーター</h1>
+        <p>minne 10.659%・Creema 10.67%・メルカリShops 10%・BASE 6.6%+40円 対応｜登録不要・完全オフライン</p>
+      </div>
+    </div>
+    <span class="badge badge-slate">無料お試し版（単体ツール）</span>
+  </div>
+</header>
+<main class="main">
+  <section class="card">
+    <h2>1. 作品の原価・送料・制作時間から「実質時給」と「目標時給の適正価格」を一括比較</h2>
+    <p class="desc">minneやCreemaは「作品代＋送料」の合計に手数料がかかるため、送料設定や原価を見落とすと時給500円以下になることがあります。</p>
+    <div class="grid-3">
+      <div class="field"><label for="price">販売価格（円）</label><input type="number" id="price" value="2800" step="100"></div>
+      <div class="field"><label for="custShip">お客様負担の送料（円）</label><input type="number" id="custShip" value="200" step="10"></div>
+      <div class="field"><label for="realShip">実際にかかる発送費（円）</label><input type="number" id="realShip" value="185" step="10"></div>
+      <div class="field"><label for="matCost">材料費＋梱包資材費（円）</label><input type="number" id="matCost" value="680" step="50"></div>
+      <div class="field"><label for="mins">1個あたりの制作・梱包時間（分）</label><input type="number" id="mins" value="45" step="5"></div>
+      <div class="field"><label for="targetWage">目標にしたい時給（円）</label><input type="number" id="targetWage" value="1500" step="100"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>販売サイト / 手数料ルール</th><th class="num">手数料</th><th class="num">1個純利益</th><th class="num">実質時給</th><th class="num">目標時給の適正価格</th></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="upgrade">
+    <h2>全作品の原価管理・年間売上帳・12/31材料棚卸し・freee/MF/弥生仕訳CSVまでまとめる「完全版」</h2>
+    <p class="desc">買い切り完全版キット（早割 ¥780／通常予定 ¥1,480・月額なし）では、複数作品の一覧管理・年間売上/経費帳・12/31期末棚卸高＆売上原価自動計算・A4確定申告レポートまで完全オフラインで完結します。</p>
+    <a class="cta" id="boothLink" href="https://creator-tax-kit.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTHで完全版キットを見る（早割 ¥780・無料版付） →</a>
+  </section>
+
+  <nav class="cross-nav">
+    <h2>Creator Tools Lab 無料ツール一覧（すべて登録不要・完全オフライン）</h2>
+    <div class="cross-nav-grid">
+      <a class="cross-link" href="https://bataboru-web.github.io/creator-fee-calc-lite-2026/"><strong>1. 販路別 手数料＆手取り比較</strong>BOOTH・note・Zenn・Brain・ココナラ・BASE比較</a>
+      <a class="cross-link" href="https://bataboru-web.github.io/streamer-calc-lite-2026/"><strong>2. 配信者・VTuber 機材40万＆源泉徴収</strong>スパチャ差・案件源泉10.21%・40万特例</a>
+      <a class="cross-link" href="https://bataboru-web.github.io/doujin-calc-lite-2026/"><strong>3. 同人サークル 12/31棚卸し＆お釣り電卓</strong>印刷損益分岐・期末棚卸高・会場オフライン電卓</a>
+      <a class="cross-link" href="https://bataboru-web.github.io/vrc-revshare-calc-lite-2026/"><strong>4. VRChat・3D レベニューシェア分配</strong>共同制作分配・BOOTH 5.6%+45円・PC40万特例</a>
+      <a class="cross-link" href="https://bataboru-web.github.io/invoice-toriteki-lite-2026/"><strong>5. 取適法60日ルール＆請求書・電帳法</strong>60日支払期日・振込手数料診断・源泉10.21%</a>
+      <a class="cross-link" href="https://bataboru-web.github.io/indie-dev-fx-lite-2026/"><strong>6. 個人開発・Steam外貨TTM＆為替差損益</strong>Steam 30%・App Store 15%・W-8BEN診断</a>
+      <a class="cross-link current" href="https://bataboru-web.github.io/handmade-profit-lite-2026/" aria-current="page"><strong>7. ハンドメイド作家 送料込手数料＆時給逆算（表示中）</strong>minne 10.659%・Creema 10.67%・適正価格逆算</a>
+    </div>
+    <p class="cross-nav-sub">
+      完全版ラインナップ：<a href="https://creator-tax-kit.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTHショップ</a> ／ 全種使い放題（月額¥680）：<a href="https://note.com/gifted_cobra1116/membership" target="_blank" rel="noopener noreferrer">noteメンバーシップ</a> ／ 専用CSVカスタム制作：<a href="https://coconala.com/users/6475742" target="_blank" rel="noopener noreferrer">ココナラ窓口</a>
+    </p>
+  </nav>
+</main>
+<footer class="footer">ハンドメイド作家 送料込手数料・実質時給＆適正価格逆算シミュレーター（無料お試し版）｜ Creator Tools Lab</footer>
+<script>
+(() => {
+  'use strict';
+  const yen = (n) => (Math.round(n) < 0 ? '-¥' : '¥') + Math.abs(Math.round(n)).toLocaleString('ja-JP');
+  const plats = [
+    { name: 'minne（10.659%・送料込総額）', rate: 0.10659, fixed: 0, calc: (p,s) => Math.floor((p+s)*0.10659) },
+    { name: 'Creema（10.67%・送料込総額）', rate: 0.1067, fixed: 0, calc: (p,s) => Math.floor((p+s)*0.1067) },
+    { name: 'メルカリShops（10%）', rate: 0.10, fixed: 0, calc: (p,s) => Math.floor((p+s)*0.10) },
+    { name: 'BASE スタンダード（6.6%+40円）', rate: 0.066, fixed: 40, calc: (p,s) => Math.floor((p+s)*0.036+40)+Math.floor((p+s)*0.03) },
+    { name: 'マルシェ・イベント対面（0%）', rate: 0, fixed: 0, calc: () => 0 }
+  ];
+  function render() {
+    const p = Math.max(0, Number(document.getElementById('price').value)||0);
+    const cs = Math.max(0, Number(document.getElementById('custShip').value)||0);
+    const rs = Math.max(0, Number(document.getElementById('realShip').value)||0);
+    const mc = Math.max(0, Number(document.getElementById('matCost').value)||0);
+    const mins = Math.max(1, Number(document.getElementById('mins').value)||1);
+    const tw = Math.max(0, Number(document.getElementById('targetWage').value)||1500);
+    document.getElementById('body').innerHTML = plats.map(pl => {
+      const fee = pl.calc(p, cs);
+      const net = p + cs - fee - rs - mc;
+      const wage = Math.round(net / (mins / 60));
+      const rec = Math.max(0, Math.ceil(((tw * (mins/60) + rs + mc + pl.fixed) / (1 - pl.rate) - cs) / 10) * 10);
+      const col = wage < 1000 ? 'var(--danger)' : (wage < tw ? 'var(--amber)' : 'var(--teal)');
+      return `<tr><td><strong>${pl.name}</strong></td><td class="num">-${yen(fee)}</td><td class="num"><strong>${yen(net)}</strong></td><td class="num" style="color:${col};font-weight:800;">${yen(wage)}/h</td><td class="num" style="color:var(--teal);font-weight:700;">${yen(rec)}</td></tr>`;
+    }).join('');
+  }
+  ['price','custShip','realShip','matCost','mins','targetWage'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  render();
+})();
+</script>
+</body>
+</html>
