@@ -4,3 +4,7 @@ minne（10.659%・送料込総額）・Creema（10.67%・送料込総額）・�
 
 - **ライブデモ（GitHub Pages）**：https://bataboru-web.github.io/handmade-profit-lite-2026/
 - **完全版キット（BOOTH・早割 ¥780）**：https://creator-tax-kit.booth.pm/items/9543283
+
+## 免責事項・利用規約
+
+本ツールは計算補助・概算シミュレーションを目的としており、個別具体的な税務相談・申告代行は行いません。詳細は [TERMS.md](./TERMS.md) をご覧ください。
